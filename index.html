@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b32e05">
+  <meta name="description" content="Explore loops, stars, and the mathematics of kolam through interactive drawings.">
+  <title>Kambi Kolam | Follow a line, find a pattern</title>
+  <link rel="icon" id="favicon" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#b32e05;--ink:#fff;--deep:#542d24;--panel:#603328;--canvas:#4a2922;--rice:#fff1df;--muted:#e8cbbb;--accent:#ffd27d;--sans:'Space Grotesk',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif)}a{color:inherit}button,input{font:inherit}a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:5px}::selection{background:var(--deep);color:#fff}
+    .site-header{max-width:1512px;height:80px;margin:auto;padding:0 6.1%;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(255,255,255,.3);font-family:var(--sans)}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:19px;font-weight:700;letter-spacing:-.04em}.brand-mark{width:44px;height:44px;flex:none}.header-note{font-size:12px}.header-note span{padding:0 8px}
+    .page{max-width:1512px;margin:auto}.hero{padding:78px 6.1% 72px}.hero-intro{display:grid;grid-template-columns:1.15fr .85fr;gap:8%;align-items:end;margin-bottom:48px}.hero h1{font:500 clamp(54px,7vw,100px)/.96 var(--sans);letter-spacing:-.065em;margin:0;max-width:800px}.hero h1 em{font-family:var(--serif);font-weight:400;color:#fff0db}.intro-copy{max-width:380px;margin:0 0 3px;font-size:19px}.intro-copy strong{font-weight:600}
+    .hero-panel{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);background:var(--panel);color:var(--rice);min-height:600px}.drawing{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;background:var(--canvas);overflow:hidden}.drawing svg{display:block;width:100%;height:auto;max-height:560px}.drawing-label,.drawing-caption{position:absolute;font:11px/1.5 var(--sans);color:var(--muted);pointer-events:none}.drawing-label{top:23px;left:25px}.drawing-label:before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:8px;vertical-align:2px}.drawing-caption{left:25px;right:25px;bottom:20px}
+    .hero-content{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:center}.small-label{font:12px var(--sans);color:var(--accent);margin-bottom:18px}.hero-content h2{font:500 clamp(31px,3vw,44px)/1.08 var(--sans);letter-spacing:-.045em;margin:0 0 20px}.hero-content p{color:var(--muted);max-width:52ch;margin:0 0 16px}.controls{margin-top:15px}.control{margin:0 0 22px}.control-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:9px;font:14px var(--sans)}.control-top output{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}input[type=range]{appearance:none;width:100%;height:3px;background:#b9927f;display:block;margin:11px 0;accent-color:var(--accent)}input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border:2px solid var(--panel);background:var(--accent);border-radius:50%;box-shadow:0 0 0 1px var(--accent)}input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--panel);background:var(--accent);border-radius:50%;box-shadow:0 0 0 1px var(--accent)}.range-ends{display:flex;justify-content:space-between;font:10px var(--sans);color:var(--muted)}
+    .visual-options{display:flex;flex-wrap:wrap;gap:8px}.visual-options button{background:transparent;color:var(--rice);border:1px solid #aa8977;padding:8px 11px;font:500 12px var(--sans);cursor:pointer}.visual-options button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#39221c}.visual-options button:hover:not([aria-pressed="true"]){border-color:var(--rice)}.visual-options button:focus-visible{outline:2px solid var(--rice);outline-offset:3px}.readout{border-left:2px solid var(--accent);padding:10px 0 10px 17px;margin-top:8px;font:500 14px/1.5 var(--sans);font-variant-numeric:tabular-nums}.readout span{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}[hidden]{display:none!important}.pop-dot{transform-box:fill-box;transform-origin:center}
+    .visual-options button:disabled{opacity:.45;cursor:not-allowed}.readout .formula{display:block;color:var(--accent);font:500 13px/1.65 var(--sans);margin-top:7px}.readout .formula-note{display:block;color:var(--muted);font:400 11px/1.5 var(--sans);margin-top:3px}.rotation-control{margin-top:12px}
+    .dotted{height:4px;background-image:radial-gradient(circle,var(--ink) 1.3px,transparent 1.5px);background-size:12px 4px;opacity:.38}.footer{padding:0 6.1% 35px}.footer .dotted{margin-bottom:40px}.footer-top{display:flex;justify-content:space-between;gap:30px}.footer .brand{align-self:start}.footer p{max-width:650px;font-size:14px;margin:0}.footer p a{text-underline-offset:3px}.footer-bottom{display:flex;justify-content:space-between;gap:15px;margin-top:65px;font:11px var(--sans)}
+    @media(max-width:850px){.hero{padding-top:55px}.hero-intro{grid-template-columns:1fr;gap:25px}.hero-panel{grid-template-columns:1fr}.drawing{min-height:410px}.drawing svg{height:410px}.hero-content{padding:35px}.footer-top{display:block}.footer p{margin-top:25px}}
+    @media(max-width:520px){body{font-size:16px}.site-header{height:68px}.header-note{display:none}.hero{padding:48px 5% 55px}.hero h1{font-size:54px}.intro-copy{font-size:16px}.drawing{min-height:320px}.drawing svg{height:320px}.hero-content{padding:28px 23px}.drawing-caption{font-size:10px}.footer-bottom{margin-top:45px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="kolam-mark" viewBox="0 0 280 280"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M140 16 C119 40 122 49 140 70 C158 49 161 40 140 16 Z M140 70 C119 82 120 96 140 118 C160 96 161 82 140 70 Z M90 72 C73 91 74 105 90 120 L140 170 L190 120 C206 105 207 91 190 72 C173 91 174 105 190 120 M140 118 L110 149 C101 158 93 161 84 154 L56 131 C42 120 29 123 26 136 C21 149 31 160 43 159 C54 159 63 148 76 136 L90 120 L140 170 L190 120 L204 136 C217 148 226 159 237 159 C249 160 259 149 254 136 C251 123 238 120 224 131 L196 154 C187 161 179 158 170 149 Z M140 170 L115 193 C105 203 93 211 82 207 C69 203 70 186 80 178 C91 169 101 175 111 184 L140 214 L169 184 C179 175 189 169 200 178 C210 186 211 203 198 207 C187 211 175 203 165 193 Z M140 214 L111 247 H169 Z"/></g><g fill="currentColor"><circle cx="140" cy="45" r="3"/><circle cx="90" cy="94" r="3"/><circle cx="140" cy="94" r="3"/><circle cx="190" cy="94" r="3"/><circle cx="40" cy="143" r="3"/><circle cx="90" cy="143" r="3"/><circle cx="140" cy="143" r="3"/><circle cx="190" cy="143" r="3"/><circle cx="240" cy="143" r="3"/><circle cx="90" cy="191" r="3"/><circle cx="140" cy="191" r="3"/><circle cx="190" cy="191" r="3"/><circle cx="140" cy="237" r="3"/></g></symbol></svg>
+  <header class="site-header"><a class="brand" href="#top" aria-label="Kambi Kolam home"><svg class="brand-mark" viewBox="0 0 280 280" aria-hidden="true"><use href="#kolam-mark"/></svg>Kambi Kolam</a></header>
+  <main class="page" id="top">
+    <section class="hero" id="loops">
+      <div class="hero-intro"><h1>A little mathematics,<br><em>drawn by hand.</em></h1></div>
+      <div class="hero-panel">
+        <div class="drawing"><div class="drawing-label" id="grid-label">A line around the dots</div><svg id="grid-art" viewBox="0 0 640 500" role="img" aria-label="A line weaving around dots"></svg><div class="drawing-caption" id="grid-caption">Each color is one closed path.</div></div>
+        <div class="hero-content">
+          <h2>Loops, dots and remainders</h2>
+          <p>Choose rows and columns, then explore eight named Tamil kolam patterns built on the same dot grid.</p>
+          <p>Rotate the finished arrangement or choose another kolam without changing its grid size.</p>
+          <div class="controls">
+            <div id="grid-controls">
+              <div class="control"><div class="control-top"><label for="rows">Rows</label><output id="rows-value" for="rows">5</output></div><input id="rows" type="range" min="5" max="17" step="2" value="5"><div class="range-ends"><span>5</span><span>17</span></div></div>
+              <div class="control"><div class="control-top"><label for="cols">Columns</label><output id="cols-value" for="cols">5</output></div><input id="cols" type="range" min="5" max="17" step="2" value="5"><div class="range-ends"><span>5</span><span>17</span></div></div>
+              <div class="control"><div class="control-top"><span id="visual-label">Choose a kolam pattern</span></div><div class="visual-options" role="group" aria-labelledby="visual-label"><button type="button" data-kolam="1" aria-pressed="true">Thamarai Vaasal</button><button type="button" data-kolam="2" aria-pressed="false">Aatru Mudichu</button><button type="button" data-kolam="3" aria-pressed="false">Kathir Kodi</button><button type="button" data-kolam="4" aria-pressed="false">Kovil Malar</button><button type="button" data-kolam="5" aria-pressed="false">Nilavu Paathai</button><button type="button" data-kolam="6" aria-pressed="false">Vinmeen Thottam</button><button type="button" data-kolam="7" aria-pressed="false">Pinnal Magudam</button><button type="button" data-kolam="8" aria-pressed="false">Idhazh Valaivu</button></div></div>
+              <div class="control rotation-control"><div class="control-top"><span id="rotation-label">Rotation</span><output id="rotation-value" aria-live="polite">45°</output></div><div class="visual-options" role="group" aria-labelledby="rotation-label"><button type="button" id="rotate-button" aria-label="Rotate kolam by 45 degrees">Rotate 45°</button></div></div>
+            </div>
+          </div>
+          <div class="readout" id="grid-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer page"><div class="dotted"></div><div class="footer-top"><a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 280 280" aria-hidden="true"><use href="#kolam-mark"/></svg>Kambi Kolam</a><p>Inspired by <a href="https://lnkd.in/p/gfHD7uRx">Vishrut Arora's post on kolam and algorithms</a>, <a href="https://doi.org/10.1016/0146-664X(74)90011-2">Siromoney, Siromoney and Krithivasan's 1974 paper, “Array grammars and kolam”</a>, <a href="https://www.instructables.com/Kambi-Kolam/">Instructables: Kambi Kolam</a>, <a href="https://kolamyoga.com/sikku-nelly-kambi-kolam/">Kolam Yoga: Sikku Nelly Kambi Kolam</a>, <a href="https://en.wikipedia.org/wiki/Kolam">Wikipedia: Kolam</a>, <a href="https://simplekolam.com/sikku-kolam">Simple Kolam: Sikku Kolam</a>, <a href="https://www.rangoli-sans-dots.com/2020/09/12-pulli-kambi-kolam-margali-kolams.html">Rangoli Sans Dots: 12 Pulli Kambi Kolam</a>, <a href="https://openprocessing.org/@blalmeida/296103">Bárbara Almeida's generative kolam sketch</a>, <a href="https://shailendra.me/kolam/">Shailendra Paliwal's kolam adaptation</a>, and <a href="https://in.pinterest.com/mathisri1508/kambi-kolam/">Srimathi Sriram's kambi-kolam collection</a>, alongside the literature on kambi kolam, knot theory and Eulerian paths. The dot-grid navigation is deliberate: dots are where each idea begins.</p></div><div class="footer-bottom"><span>Art, mathematics, and the space between.</span></div></footer>
+  <script>
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const iconMarkup = $('kolam-mark').innerHTML.replaceAll('currentColor', 'white');
+  $('favicon').href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280"><rect width="280" height="280" rx="40" fill="#b32e05"/>${iconMarkup}</svg>`);
+  const shapeNames=['Thamarai Vaasal','Aatru Mudichu','Kathir Kodi','Kovil Malar','Nilavu Paathai','Vinmeen Thottam','Pinnal Magudam','Idhazh Valaivu'];
+  const circle = (x,y,r,fill) => `<circle class="pop-dot" cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  const pathMarkup = (d,color,width) => `<path class="draw-path" d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let shapeNumber=1,rotationAngle=45,lastRotationAngle=45,lastFitScale=null;
+
+  function animateDrawing(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const svg=$('grid-art'), dots=[...svg.querySelectorAll('.pop-dot')], paths=[...svg.querySelectorAll('.draw-path')];
+    const stagger=Math.min(300,Math.max(0,dots.length-1)*12), lineStart=stagger+180;
+    dots.forEach((dot,i)=>dot.animate([{opacity:0,transform:'scale(0.35)'},{opacity:1,transform:'scale(1)'}],{duration:180,delay:dots.length>1?i*stagger/(dots.length-1):0,fill:'both',easing:'ease-out'}));
+    const lengths=paths.map(path=>path.getTotalLength()), total=lengths.reduce((sum,n)=>sum+n,0);
+    if(!total)return;
+    let elapsed=0;
+    paths.forEach((path,i)=>{
+      const length=lengths[i];
+      if(!length)return;
+      const duration=4200*length/total;
+      path.style.strokeDasharray=String(length);path.style.strokeDashoffset=String(length);
+      // One closed tile/loop is traced fully before the next stroke begins.
+      const animation=path.animate([{strokeDashoffset:length},{strokeDashoffset:0}],{duration,delay:lineStart+elapsed,fill:'both',easing:'linear'});
+      animation.onfinish=()=>{path.style.removeProperty('stroke-dasharray');path.style.removeProperty('stroke-dashoffset');animation.cancel()};
+      elapsed+=duration;
+    });
+  }
+
+  const toward=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  // Reflect the corner map across grid axes and, on square grids, both diagonals.
+  // Three anchor classes keep all eight variants distinct even on a 2×2 grid.
+  function roundedJunction(x,y,rows,cols,variant){
+    let mx=Math.min(x,cols-x),my=Math.min(y,rows-y);
+    if(rows===cols)[mx,my]=[Math.min(mx,my),Math.max(mx,my)];
+    let group=-1;
+    if(mx===0&&my===0)group=0;
+    if((mx===0)!==(my===0))group=1;
+    if(mx===my&&mx>0)group=2;
+    if(group!==-1)return ((((variant-1)%8)>>group)&1)!==0;
+    let hash=Math.imul(mx+1,0x45d9f3b)^Math.imul(my+1,0x119de1f3)^Math.imul(variant,0x27d4eb2d);
+    hash=Math.imul(hash^(hash>>>16),0x45d9f3b);
+    return ((hash^(hash>>>16))&1)!==0;
+  }
+  function generatedTilePath(row,col,rows,cols,cell,ox,oy,variant){
+    const x=ox+col*cell,y=oy+row*cell;
+    const corners=[[x,y],[x+cell,y],[x+cell,y+cell],[x,y+cell]];
+    const rounded=[roundedJunction(col,row,rows,cols,variant),roundedJunction(col+1,row,rows,cols,variant),roundedJunction(col+1,row+1,rows,cols,variant),roundedJunction(col,row+1,rows,cols,variant)];
+    const radius=.5,start=rounded[0]?toward(corners[0],corners[1],radius):corners[0];
+    let d=`M ${start[0]} ${start[1]}`;
+    for(let step=1;step<=4;step++){
+      const i=step%4,p=corners[i],prev=corners[(i+3)%4],next=corners[(i+1)%4];
+      if(rounded[i]){
+        const before=toward(p,prev,radius),after=toward(p,next,radius);
+        d+=` L ${before[0]} ${before[1]} Q ${p[0]} ${p[1]} ${after[0]} ${after[1]}`;
+      }else d+=` L ${p[0]} ${p[1]}`;
+    }
+    return d+' Z';
+  }
+  function rotationFormula(angle){
+    return `<span class="formula-note">Rotation: (x′, y′) = (320 + λ[(x−320)cos θ − (y−250)sin θ], 250 + λ[(x−320)sin θ + (y−250)cos θ]); θ = ${angle}°, λ = fit scale.</span>`;
+  }
+  function generatedFormula(variant,angle){
+    const masks=['000','100','010','110','001','101','011','111'];
+    return `<span class="formula-note">Pattern formula</span><span class="formula">Tₖ = {Tᵢⱼ | 0 ≤ i &lt; r, 0 ≤ j &lt; c, (i + j) mod 2 = 0}; ρₖ = qₖ/2.</span><span class="formula-note">${shapeNames[variant-1]}: k = ${variant}, bₖ = ${masks[variant-1]}; qₖ(g) = bₖ,g at anchor classes, otherwise qₖ = Hₖ(x,y,a) mod 2.</span>${rotationFormula(angle)}`;
+  }
+  function drawGrid(){
+    const r=+$('rows').value,c=+$('cols').value;
+    $('rows-value').value=r;$('cols-value').value=c;
+    const angle=rotationAngle,radians=angle*Math.PI/180;
+    $('rotation-value').value=`${angle}°`;
+    const cell=Math.min(440/c,350/r),ox=320-c*cell/2,oy=250-r*cell/2;
+    const width=Math.max(1.3,Math.min(3,cell*.065)), dotRadius=Math.max(1.3,Math.min(3,cell*.065));
+    let art='';
+    {
+      const count=Math.ceil(r*c/2);
+      for(let y=0;y<r;y++)for(let x=0;x<c;x++){
+        if((y+x)%2)continue;
+        const d=generatedTilePath(y,x,r,c,cell,ox,oy,shapeNumber);
+        art+=pathMarkup(d,'#fff1df',width);
+      }
+      $('grid-label').textContent='Idukku Pulli kolam';
+      $('grid-caption').textContent='Rounded and pointed square tiles alternate across the dot grid.';
+      $('grid-art').setAttribute('aria-label',`${shapeNames[shapeNumber-1]} generated kolam, with ${r} rows and ${c} columns of tiles and ${count} dots on alternating tiles, rotated ${angle} degrees.`);
+      $('grid-readout').innerHTML=`${shapeNames[shapeNumber-1]} · ${r} × ${c} tiles<span>${count} alternating tiles carry dots.</span>${generatedFormula(shapeNumber,angle)}`;
+    }
+    for(let y=0;y<r;y++)for(let x=0;x<c;x++){
+      if((y+x)%2)continue;
+      art+=circle(ox+(x+.5)*cell,oy+(y+.5)*cell,dotRadius,'#fff1df');
+    }
+    const halfWidth=c*cell/2,halfHeight=r*cell/2;
+    const fitScale=Math.min(1,320/(halfWidth*Math.abs(Math.cos(radians))+halfHeight*Math.abs(Math.sin(radians))),250/(halfWidth*Math.abs(Math.sin(radians))+halfHeight*Math.abs(Math.cos(radians))));
+    const svg=$('grid-art'),previousAngle=lastRotationAngle,previousScale=lastFitScale;
+    svg.innerHTML=`<g style="transform-box:view-box;transform-origin:50% 50%;transform:rotate(${angle}deg) scale(${fitScale})">${art}</g>`;
+    const group=svg.querySelector('g');
+    if(previousScale!==null&&angle!==previousAngle&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const animationEnd=previousAngle===315&&angle===0?360:angle;
+      group.animate([
+        {transform:`rotate(${previousAngle}deg) scale(${previousScale})`},
+        {transform:`rotate(${animationEnd}deg) scale(${fitScale})`}
+      ],{duration:45/45*700,easing:'ease-in-out',fill:'forwards'});
+    }
+    lastRotationAngle=angle;lastFitScale=fitScale;
+  }
+  function render(animate=false){
+    drawGrid();
+    if(animate)animateDrawing();
+  }
+  for(const id of ['rows','cols'])$(id).addEventListener('input',()=>render());
+  $('rotate-button').addEventListener('click',()=>{
+    rotationAngle=rotationAngle>=315?0:rotationAngle+45;
+    render();
+  });
+  document.querySelectorAll('[data-kolam]').forEach(button=>button.addEventListener('click',()=>{
+    shapeNumber=+button.dataset.kolam;rotationAngle=45;
+    document.querySelectorAll('[data-kolam]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+    render(true);
+  }));
+  render(true);
+  </script>
+</body>
+</html>
